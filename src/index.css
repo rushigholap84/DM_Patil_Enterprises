@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply font-sans text-ink-700 bg-white;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-ink-900;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-300 focus:outline-none focus:ring-4 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-primary-600 text-white px-6 py-3.5 hover:bg-primary-700 shadow-card hover:shadow-glow focus:ring-primary-200 hover:-translate-y-0.5;
+  }
+  .btn-accent {
+    @apply btn bg-accent-500 text-white px-6 py-3.5 hover:bg-accent-600 shadow-card hover:shadow-glowAccent focus:ring-accent-200 hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply btn border-2 border-primary-600 text-primary-700 px-6 py-3.5 hover:bg-primary-50 focus:ring-primary-200;
+  }
+  .btn-whatsapp {
+    @apply btn bg-[#25D366] text-white px-6 py-3.5 hover:bg-[#1da851] shadow-card hover:shadow-lg focus:ring-green-200 hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply btn text-ink-600 px-4 py-2 hover:bg-ink-100 hover:text-ink-900;
+  }
+  .card {
+    @apply bg-white rounded-3xl shadow-card border border-ink-100/60 transition-all duration-300;
+  }
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary-600;
+  }
+}
+
+/* Reveal-on-scroll utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Hide scrollbar for carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
